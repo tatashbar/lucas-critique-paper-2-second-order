@@ -1,0 +1,3 @@
+example: interval 0.15 +- 0.866; the value 0.65 is attained only by a singular response
+seed 20261209
+ALL OK (300 instances)

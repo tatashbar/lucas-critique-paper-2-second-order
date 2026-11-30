@@ -1,0 +1,6 @@
+part 1: design criterion, 4 designs with w w' in the span, 4 outside: ok
+part 2: two-shock counterexample: single-shock responses free of c; counterfactual (2 + c) lam^2; first-order prediction 0: ok
+part 3: first order identified, second order = Q_Y + 2 kappa A dg/dz2 (not identified with one shock): ok
+part 4: direct expansion: first-order term = McKay-Wolf counterfactual (exact for affine g); second-order term as stated: ok
+seed 20261203
+ALL OK

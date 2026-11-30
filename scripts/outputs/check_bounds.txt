@@ -1,0 +1,4 @@
+contraction: 30 instances (30 draws). Largest ratio actual / bound:  a priori cubic 2.31e-05,  a posteriori 0.217,  path length 0.200;  lambar from 1.000 to 1.000
+local      : 30 instances (4858 draws). Largest ratio actual / bound:  a priori cubic 1.29e-06,  a posteriori 0.058,  path length 0.084;  lambar from 0.010 to 0.037
+seed 20261202
+ALL OK (contraction: 30, local: 30)

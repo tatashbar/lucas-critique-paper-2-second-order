@@ -1,0 +1,787 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\emergencystretch=3em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\tr}{^{\top}}
+\newcommand{\lam}{\lambda}
+\newcommand{\Gc}{\mathcal{G}}
+\newcommand{\Tc}{\mathcal{T}}
+\newcommand{\Qc}{\mathcal{Q}}
+\newcommand{\Dc}{\mathcal{D}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\Bb}{\bar B}
+\newcommand{\QY}{Q_Y}
+\newcommand{\QZ}{Q_Z}
+\newcommand{\Qr}{Q_\rho}
+\newcommand{\gt}{\tilde g}
+\newcommand{\Tht}{\tilde\Theta}
+
+\title{Policy-Rule Counterfactuals after the Lucas Critique,\\ Paper 2:
+What a rule change requires at second order}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1.0, 30 November 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Policy-Rule Counterfactuals after the Lucas Critique, Paper 2: What a rule change requires at second order}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+McKay and Wolf (2023) show that in a linear economy the responses to contemporaneous and anticipated
+policy shocks are enough to predict the effect of a change of the policy rule, and, in their
+supplement (Proposition A.1), that in a nonlinear economy the same holds exactly if the responses to
+all shocks of all sizes are known. This paper asks what that exact result requires at second order,
+and what it does not give. The private sector is a smooth map $y=g(z)$ from the instrument path to
+outcomes, the reform is deterministic and credible, and only some shock experiments are available.
+(1) When the reform is spanned by the shocks, the second-order term of the counterfactual needs one
+second-order response, to a single composite shock; this is an immediate corollary of McKay and
+Wolf's equations (A.13) and (A.14), obtained by differentiating twice. In general there is one more
+term: the first-order response to a wedge that is computed from the data. (2) The second-order term
+is identified if and only if the wedge lies in the span of the shock paths; otherwise no linear
+functional of it is identified, and what is missing is exactly a first-order problem with missing
+shocks. (3) If experiments are run only along some shock directions, the composite second-order
+response in direction $w$ is identified exactly when $ww\tr$ lies in the span of the squares
+$vv\tr$ of those directions; with single-shock experiments only, the second-order counterfactual of
+a reform that needs two shocks is completely unidentified. The algebra is the polarisation of a
+quadratic form, the classical way to measure second-degree kernels (Rugh 1981); what is added is its
+consequence for rule counterfactuals. (4) The error of any combination of shocks equals a response
+operator applied to its observable violation of the new rule; a special case is an error bound for
+the McKay--Wolf counterfactual in a nonlinear economy. Second-order responses to composite
+anticipated shocks do not exist in current data. The results are therefore statements of what
+experiments, or what model-based responses, would be required; they are not an empirical method ready
+to be applied. The mathematics is elementary and all formulas are checked by programs. The results
+have not yet been peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+Lucas (1976) warned that reduced-form relations estimated under one policy rule need not hold under
+another. McKay and Wolf (2023) showed that in linearised models in which private behaviour depends
+on policy only through the current and expected path of the instrument, the responses to
+contemporaneous and anticipated policy shocks suffice to compute the effect of any change of rule:
+one chooses shocks, all announced at the initial date, so that the new rule holds along the path. In
+their supplement (Appendix A.8, Proposition A.1) the same construction is shown to be exact in a
+nonlinear economy, at the price of knowing the response to every shock path of every size.
+
+Between ``first order in a linear economy'' and ``exact, with everything known'' nothing is stated.
+This paper works out the second order. The setting is deliberately bare: a finite horizon, perfect
+foresight, a three times differentiable private-sector map $y=g(z)$ that is the same under all
+rules, a family of rules $z=K(\lam)y+d(\lam)$ indexed by the size $\lam$ of the reform, and
+experiments that produce observed pairs of instrument and outcome paths. The questions are which
+second-order information about the experiments is needed, when it is enough, what remains unknown
+when it is not, which experiments must be run jointly, and how large the error of an approximation
+is.
+
+This is the second paper of a series. Paper 1 (Atashbar 2026) treats the case in which the
+instrument is also a signal, so that the invariance assumed by McKay and Wolf fails; the present
+paper keeps their invariance and drops linearity.
+
+Section~\ref{sec:known} separates what is known from what is added. Section~\ref{sec:setting} gives
+the setting. Sections~\ref{sec:rep} to~\ref{sec:err} contain the results, Section~\ref{sec:direct}
+their form for a given target rule, Section~\ref{sec:scope} remarks on scope, Section~\ref{sec:ex}
+examples, Section~\ref{sec:programs} the programs, Section~\ref{sec:not} what is not established.
+
+\section{What is known and what is added}\label{sec:known}
+
+\paragraph{Known.}
+\begin{itemize}
+\item The exact nonlinear equivalence and its informational requirement: McKay and Wolf (2023,
+Supplement, Proposition A.1): ``we need to know the effects of policy shocks of all possible sizes at
+all possible dates and all possible histories'', and, under perfect foresight, of all possible policy
+shocks along the path. Their Proposition 1 is the linear case; their Section 3.2 proposes, with few
+shocks, the combination that violates the new rule least, without an error statement.
+\item The derivative formulas of the equilibrium branch (Lemma~\ref{lem:deriv}) are implicit
+differentiation.
+\item Theorem~\ref{thm:rep} in the spanned case is the second derivative of the construction in
+Proposition A.1 along the mimicking shock path. It is an immediate corollary, not stated there.
+\item A symmetric bilinear map is determined by its values on squares exactly on their span
+(polarisation). In nonlinear system theory this is how second-degree kernels are measured: Rugh
+(1981, Section 7.2) recovers the symmetric kernel at two distinct arguments from the response to two
+simultaneous impulses, the values at equal arguments from one impulse, and separates degrees one and
+two by doubling the input. In macroeconomics the second-order kernels of a model solution, with their
+cross terms between innovations at different dates, appear in the nonlinear moving average of Lan and
+Meyer-Gohde (2013).
+\item The estimates behind Theorem~\ref{thm:err} are Taylor's formula and mean-value and continuation
+arguments of inverse-function (Newton--Kantorovich) type.
+\item Second-order approximations of a given model can be poor for large interventions: Bianchi and
+Kaplan (2026) for transfers in heterogeneous-agent models.
+\item Linear projections on a shock estimate weighted averages of marginal effects when responses are
+nonlinear, not derivatives at zero: Kolesar and Plagborg-Moller (2025).
+\end{itemize}
+
+\paragraph{Added, to our knowledge.} All of it is elementary.
+\begin{itemize}
+\item The general second-order formula (Theorem~\ref{thm:rep}): besides the composite second-order
+response there is a term $\Theta e_2$, the first-order response to a wedge $e_2$ that is computed from
+the data. This reduces the part of the second-order counterfactual that the shocks do not span to a
+first-order problem with missing shocks.
+\item The identification statement (Theorem~\ref{thm:id}): the exact condition, non-identification of
+every linear functional outside it, and the sharp identified sets.
+\item The design statement for policy experiments (Theorem~\ref{thm:design},
+Corollaries~\ref{cor:cross} and~\ref{cor:count}): which reforms need which joint experiments, and
+that responses to single shocks of all sizes leave the second-order counterfactual of a two-shock
+reform completely open.
+\item The error identity and bounds in terms of the observable violation of the new rule
+(Theorem~\ref{thm:err}), in particular for the McKay--Wolf counterfactual in a nonlinear economy
+(Corollary~\ref{cor:direct}).
+\end{itemize}
+
+\paragraph{Not claimed as new.} The spanned case of Theorem~\ref{thm:rep}; the algebra of
+Theorem~\ref{thm:design}; the analytic estimates of Theorem~\ref{thm:err}; Lemma~\ref{lem:interval}
+(an interval obtained by orthogonal decomposition and the Cauchy--Schwarz inequality). The
+first-order non-identification statement in Theorem~\ref{thm:id}(b) is elementary and may be
+folklore; it is used as a lemma. Section~\ref{sec:not} lists what was and was not read.
+
+\section{Setting}\label{sec:setting}
+
+Dimensions: $H$ (length of the instrument path, all dates and instruments stacked), $q$ (stacked
+outcomes), $k$ (number of shock experiments). Norms are Euclidean; for matrices and multilinear
+maps, the induced operator norms.
+
+\begin{itemize}
+\item[S1] \emph{Private sector.} $U\subset\R^H$ is open and $g:U\to\R^q$ is three times continuously
+differentiable. Outcomes are $y=g(z)$. The map $g$ does not depend on the policy rule or on how the
+path $z$ comes about, through the rule or through shocks. The fixed path of non-policy shocks is part
+of $g$.
+\item[S2] \emph{Baseline.} $z_0\in U$, $y_0=g(z_0)$.
+\item[S3] \emph{Experiments.} $V$ is an open neighbourhood of $0$ in $\R^k$. An experiment $v\in V$
+produces the instrument path $Z(v)\in U$ and the outcome $Y(v)=g(Z(v))$; $Z$ is three times
+continuously differentiable and $Z(0)=z_0$. The researcher observes $(Z(v),Y(v))$ for $v$ in a set
+$E$ (the design), $0\in E\subset V$. Write $A=DY(0)$ ($q\times k$), $B=DZ(0)$ ($H\times k$), and for
+$w\in\R^k$, $\QY(w)=D^2Y(0)[w,w]$, $\QZ(w)=D^2Z(0)[w,w]$.
+\item[S4] \emph{Reform.} $K:(-L,L)\to\R^{H\times q}$ and $d:(-L,L)\to\R^H$ are three times
+continuously differentiable and known, and the baseline satisfies the rule at $\lam=0$:
+$z_0=K(0)y_0+d(0)$.
+\item[S5] \emph{Local determinacy.} $J_0=I-Dg(z_0)K(0)$ is invertible.
+\end{itemize}
+
+The leading case of S3 is shocks to a prevailing rule: $Z(v)$ solves $Z=K_bg(Z)+d_b+n(v)$ with a
+known shock map $n$, usually linear, $n(v)=N_bv$. Then $v$ is a vector of contemporaneous and
+anticipated shocks announced at date 0, and $\QY(w)$ is the second-order part of the response to the
+simultaneous combination $w$: $Y(tw)=y_0+tAw+\tfrac{t^2}{2}\QY(w)+o(t^2)$. It can be read from the
+response to $w$ at two sizes, or from the asymmetry between $+w$ and $-w$. In S4, $K(0)$ and $d(0)$
+need not be the prevailing rule (Section~\ref{sec:direct}).
+
+Under S1, S4 and S5 the implicit function theorem gives a unique three times continuously
+differentiable branch $(z(\lam),y(\lam))$ near $\lam=0$ with $z=K(\lam)g(z)+d(\lam)$, $y=g(z)$,
+$z(0)=z_0$: the derivative of $F(z,\lam)=z-K(\lam)g(z)-d(\lam)$ in $z$ is $I-K\,Dg$, invertible
+exactly when $I-Dg\,K$ is. The \emph{estimands} are $y'(0)$, $y''(0)$ and $y(\lam)$.
+
+\paragraph{Information structure.} Perfect foresight; the reform is announced at date 0 and
+believed; experiments are date-0 announcements; everything is conditional on the same path of
+non-policy shocks.
+
+\paragraph{Relation to the assumptions of McKay and Wolf (2023).} Kept: policy matters for the
+private sector only through the instrument path; rules written in observables; perfect foresight.
+Dropped: linearity of the private block; the requirement that all shocks at all horizons be
+available. Changed: a finite horizon; global uniqueness of equilibrium (their Assumptions 1 and 2)
+is replaced by S5 for the identification results and by Assumption U below for the error bounds.
+Added: smoothness of $g$, and responses observed as functions of shock size near zero, including
+simultaneous shocks.
+
+\paragraph{Notation.} $G=Dg(z_0)$, $K_0=K(0)$, $M_0=I-K_0G$, $J_0=I-GK_0$, and
+\[
+\Theta=GM_0^{-1}=J_0^{-1}G\qquad(q\times H).
+\]
+$\Theta e$ is the first-order response of $y$ to a deviation $e$ from the rule $z=K_0y+d(0)$.
+Observable objects:
+\begin{gather*}
+\rho(v)=Z(v)-K_0Y(v)-d(0),\qquad N=D\rho(0)=B-K_0A,\qquad \Qr(w)=\QZ(w)-K_0\QY(w),\\
+r_1=K'(0)y_0+d'(0),\qquad r_2(w)=2K'(0)Aw+K''(0)y_0+d''(0).
+\end{gather*}
+$\rho(v)$ is the amount by which experiment $v$ violates the rule of $\lam=0$. For shocks to a
+prevailing rule with $K_0=K_b$ and a linear shock map, $\rho(v)=N_bv$, so $N=N_b$ and $\Qr=0$.
+
+\section{The second-order counterfactual in observables}\label{sec:rep}
+
+\begin{lemma}[derivatives of the branch; known]\label{lem:deriv}
+Along the branch, with $J=I-Dg(z)K$, $z'=K'y+Ky'+d'$ and $z''=K''y+2K'y'+Ky''+d''$,
+\begin{align*}
+Jy'&=Dg\,(K'y+d'),\\
+Jy''&=D^2g[z',z']+Dg\,(2K'y'+K''y+d''),\\
+Jy'''&=D^3g[z',z',z']+3D^2g[z',z'']+Dg\,(K'''y+3K''y'+3K'y''+d''').
+\end{align*}
+\end{lemma}
+\begin{proof}
+Differentiate $z=Ky+d$ and $y=g(z)$: $y'=Dg\,z'$, $y''=D^2g[z',z']+Dg\,z''$,
+$y'''=D^3g[z',z',z']+3D^2g[z',z'']+Dg\,z'''$ with $z'''=K'''y+3K''y'+3K'y''+Ky'''+d'''$. Substitute
+and collect the terms in $y'$, $y''$, $y'''$.
+\end{proof}
+
+\begin{lemma}\label{lem:theta}
+$A=GB$, $N=M_0B$, $\Theta N=A$, and $y'(0)=\Theta r_1$.
+\end{lemma}
+\begin{proof}
+$A=GB$ by the chain rule; $N=B-K_0GB=M_0B$; $\Theta N=GM_0^{-1}M_0B=A$; and
+$y'(0)=J_0^{-1}Gr_1$ by Lemma~\ref{lem:deriv}.
+\end{proof}
+
+\begin{theorem}[representation]\label{thm:rep}
+Assume S1 to S5 and $r_1=Nw$ for some $w\in\R^k$. Then $y'(0)=Aw$, $z'(0)=Bw$, and for every
+$w_2\in\R^k$
+\begin{equation}\label{eq:rep}
+y''(0)=\QY(w)+Aw_2+\Theta e_2,\qquad e_2=r_2(w)-\Qr(w)-Nw_2 .
+\end{equation}
+In particular, if $r_2(w)-\Qr(w)=Nw_2$ for some $w_2$, then $y''(0)=\QY(w)+Aw_2$ and
+$y(\lam)=y_0+\lam Aw+\tfrac{\lam^2}{2}\,(\QY(w)+Aw_2)+o(\lam^2)$.
+\end{theorem}
+\begin{proof}
+$y'(0)=\Theta Nw=Aw$ by Lemma~\ref{lem:theta}, and $z'(0)=M_0^{-1}r_1=Bw$ (from $z'=K_0y'+r_1$ and
+$y'=Gz'$). By the chain rule $\QY(w)=D^2g(z_0)[Bw,Bw]+G\QZ(w)$. Since $\Theta N=A$, the right side
+of \eqref{eq:rep} equals $\QY(w)-\Theta\Qr(w)+\Theta r_2(w)$. Now
+$\QY-\Theta\Qr=(I+\Theta K_0)\QY-\Theta\QZ$ and $I+\Theta K_0=J_0^{-1}(J_0+GK_0)=J_0^{-1}$, so
+$\QY-\Theta\Qr=J_0^{-1}(\QY-G\QZ)=J_0^{-1}D^2g(z_0)[Bw,Bw]$. Hence the right side of \eqref{eq:rep}
+is $J_0^{-1}\bigl(D^2g(z_0)[z',z']+Gr_2(w)\bigr)$, which is $y''(0)$ by Lemma~\ref{lem:deriv}.
+\end{proof}
+
+\paragraph{Relation to Proposition A.1 of McKay and Wolf.} In the spanned case ($e_2=0$) the theorem
+is the second derivative of their construction: their shock vector solving (A.14) for the rule
+indexed by $\lam$ is a curve $v(\lam)$, the counterfactual is $Y(v(\lam))$ by (A.13), and
+differentiating twice at $\lam=0$ gives $y''(0)=\QY(v'(0))+Av''(0)$ with $v'(0)=w$, $v''(0)=w_2$.
+What their proposition does not give is the general case: the wedge $e_2$ and the term $\Theta e_2$,
+which say what is missing when the shocks do not span.
+
+\paragraph{Reading.} $\QY(w)$ is the only second-order object needed, and it is a single directional
+term: the second-order response to the composite shock $w$ that mimics the reform at first order.
+$Aw_2$ is a first-order correction of the shock combination. $e_2$ is the part of the second-order
+rule change that the available shocks cannot mimic; it is computed from observables. $\Theta e_2$ is
+the first-order response to a shock path $e_2$, known exactly when $e_2\in\range(N)$.
+
+\begin{proposition}[mimicking curves]\label{prop:mimic}
+Let $v(\lam)$ be a twice continuously differentiable curve in $V$ with $v(0)=0$ and
+$\delta(\lam)=Z(v(\lam))-K(\lam)Y(v(\lam))-d(\lam)$ its observable violation of the rule. Then
+$y(\lam)-Y(v(\lam))=-\Theta\delta(\lam)+o(|\delta(\lam)|)$ as $\lam\to0$. For
+$v(\lam)=\lam w+\tfrac{\lam^2}{2}w_2$ with $Nw=r_1$, $\delta(\lam)=-\tfrac{\lam^2}{2}e_2+O(\lam^3)$.
+\end{proposition}
+\begin{proof}
+Put $c=Z(v(\lam))$. Then $F(c,\lam)=\delta(\lam)$ and $F(z(\lam),\lam)=0$, so
+$-\delta=(I-K(\lam)\bar G)(z(\lam)-c)$ with $\bar G$ the average of $Dg$ over the segment from $c$
+to $z(\lam)$, and $\bar G\to G$. Hence $z-c=-M_0^{-1}\delta+o(|\delta|)$ and
+$y-Y(v)=\bar G(z-c)=-\Theta\delta+o(|\delta|)$. The first-order coefficient of $\delta$ is
+$Nw-r_1=0$ and its second derivative at $0$ is $\Qr(w)+Nw_2-r_2(w)=-e_2$.
+\end{proof}
+
+\section{Identification with all simultaneous experiments}\label{sec:id}
+
+\paragraph{Assumption E.} $B$ has rank $k$, and $Z$ is an embedding of $V$ (injective, with
+continuous inverse on its image). Rank $k$ implies this after shrinking $V$.
+
+Let $E=V$. The observational equivalence class $\Gc$ is the set of all three times continuously
+differentiable maps $\gt:U\to\R^q$ such that
+\[
+\gt(Z(v))=Y(v)\ \text{ for all } v\in V,\qquad I-D\gt(z_0)K_0\ \text{ invertible}.
+\]
+For $\gt\in\Gc$ write $\tilde y(\lam)$ for its branch and
+$\Tht=D\gt(z_0)(I-K_0D\gt(z_0))^{-1}$. A functional is \emph{identified} if it is constant on $\Gc$.
+
+\begin{lemma}[extension]\label{lem:ext}
+Under Assumption E there are an open $W\ni z_0$ and three times continuously differentiable maps
+$\sigma:W\to\R^k$, $\tau:W\to\R^{H-k}$ such that $\sigma(Z(v))=v$ and $\tau(Z(v))=0$ whenever
+$Z(v)\in W$; $D\sigma(z_0)B=I$; and $C\,D\tau(z_0)$ is the projection onto $\range(C)$ along
+$\range(B)$, for a matrix $C$ whose columns complete those of $B$ to a basis.
+\end{lemma}
+\begin{proof}
+$\Psi(s,x)=Z(s)+Cx$ has derivative $[B\ C]$ at $(0,0)$, invertible. By the inverse function theorem
+$\Psi$ is a diffeomorphism from $V_1\times T_1$ onto an open $W_1$. Since $Z$ is an embedding,
+$Z(V_1)=W_2\cap Z(V)$ for an open $W_2$. Put $W=W_1\cap W_2$ and $(\sigma,\tau)=\Psi^{-1}$ on $W$.
+If $Z(v)\in W$ then $v\in V_1$ and $\Psi^{-1}(Z(v))=(v,0)$. The derivative of $(\sigma,\tau)$ at
+$z_0$ is $[B\ C]^{-1}$.
+\end{proof}
+
+\begin{theorem}[identification and sharp sets]\label{thm:id}
+Assume S1 to S5, Assumption E and $E=V$.
+\begin{itemize}
+\item[(a)] $\{\Tht:\gt\in\Gc\}=\Tc:=\{T\in\R^{q\times H}:\ TN=A,\ I+K_0T\text{ invertible}\}$.
+\item[(b)] $\{\tilde y'(0):\gt\in\Gc\}=\{Tr_1:T\in\Tc\}$. It is a single point if and only if
+$r_1\in\range(N)$; then $y'(0)=Aw$ with $Nw=r_1$. If $r_1\notin\range(N)$, the set contains $\R^q$
+minus an affine hyperplane; for every nonzero $p\in\R^q$, $p\tr\tilde y'(0)$ takes every real value
+except possibly one. No nonzero linear functional of $y'(0)$ is identified.
+\item[(c)] Let $r_1=Nw$. For any $w_2$, with $e_2$ as in \eqref{eq:rep},
+$\{\tilde y''(0):\gt\in\Gc\}=\QY(w)+Aw_2+\{Te_2:T\in\Tc\}$. It is a single point if and only if
+$r_2(w)-\Qr(w)\in\range(N)$; then $y''(0)=\QY(w)+Aw_2$ with $Nw_2=r_2(w)-\Qr(w)$. Otherwise the set
+contains $\R^q$ minus an affine hyperplane and no nonzero linear functional of $y''(0)$ is
+identified.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(a) Let $\gt\in\Gc$ and $\tilde G=D\gt(z_0)$. Differentiating $\gt(Z(v))=Y(v)$ gives $\tilde GB=A$,
+so $\Tht N=\Tht(I-K_0\tilde G)B=\tilde GB=A$, and $I+K_0\Tht=(I-K_0\tilde G)^{-1}$ is invertible.
+Conversely let $T\in\Tc$ and $\tilde G=T(I+K_0T)^{-1}$. Then $I-K_0\tilde G=(I+K_0T)^{-1}$ is
+invertible, hence so is $I-\tilde GK_0$; $\tilde G(I-K_0\tilde G)^{-1}=T$; and from
+$B=N+K_0A=(I+K_0T)N$ we get $\tilde GB=TN=A$, so $(\tilde G-G)B=0$. With $\chi$ a smooth function
+supported in $W$ and equal to $1$ near $z_0$ (Lemma~\ref{lem:ext}), put
+$\gt=g+\chi\,(\tilde G-G)C\tau$. On $Z(V)$ either $\chi=0$ or $\tau=0$, so $\gt(Z(v))=Y(v)$. At
+$z_0$, $D\gt=G+(\tilde G-G)C\,D\tau(z_0)=G+(\tilde G-G)(I-P_B)$ with $P_B$ the projection onto
+$\range(B)$ along $\range(C)$; since $(\tilde G-G)P_B=0$, $D\gt(z_0)=\tilde G$. So $\gt\in\Gc$ with
+$\Tht=T$.
+
+(b) For each $\gt\in\Gc$, Lemma~\ref{lem:theta} gives $\tilde y'(0)=\Tht r_1$. If $r_1=Nw$ then
+$Tr_1=Aw$ for all $T\in\Tc$. If $r_1\notin\range(N)$, choose $\ell\in\R^H$ with $\ell\tr N=0$ and
+$\ell\tr r_1=1$, and for $x\in\R^q$ put $T_x=\Theta+x\ell\tr$. Then $T_xN=A$, and
+$\det(I+K_0T_x)=\det(I+K_0\Theta)(1+a\tr x)$ with $a=K_0\tr M_0\tr\ell$ (recall
+$I+K_0\Theta=M_0^{-1}$). So $T_x\in\Tc$ whenever $a\tr x\neq-1$, and $T_xr_1=\Theta r_1+x$.
+
+(c) Every $\gt\in\Gc$ satisfies S1 to S5 with the same $Z$, $Y$ on $V$, hence the same $A$, $B$,
+$N$, $\QY$, $\Qr$ and the same $w$. Theorem~\ref{thm:rep} applied to $\gt$ gives
+$\tilde y''(0)=\QY(w)+Aw_2+\Tht e_2$. If $e_2=Nx$ then $Te_2=Ax$ for all $T$; the condition does not
+depend on $w_2$. Otherwise argue as in (b) with $e_2$ in place of $r_1$.
+\end{proof}
+
+\paragraph{Which reforms are second-order identified when the shocks do not span.} Exactly those
+with $K'(0)y_0+d'(0)\in\range(N)$ and $2K'(0)Aw+K''(0)y_0+d''(0)-\Qr(w)\in\range(N)$. Both conditions
+can be checked from the data. A sufficient condition that does not involve $g$: shocks to the
+prevailing rule with a linear shock map, and the columns of $K'(0)$, $K''(0)$ and the vectors
+$d'(0)$, $d''(0)$ all in $\range(N)$, that is, the rule changes only at dates for which shocks are
+available. First-order identification does not imply second-order identification: with $K''=0$,
+$d''=0$ and $\Qr=0$ one also needs $K'(0)Aw\in\range(N)$; the new feedback applied to the first-order
+counterfactual response must itself be spanned (Example 2).
+
+\paragraph{Reduction to a first-order problem.} When the second condition fails, what is missing is
+exactly the first-order response $\Theta e_2$ to an unspanned shock path. Any restriction that
+bounds first-order responses to missing shocks therefore bounds the second-order term, with $e_2$ in
+the place of the missing shock path. The elementary case is the following.
+
+\begin{lemma}[interval for one missing direction]\label{lem:interval}
+Let $N$ have full column rank, $a\in\R^{1\times k}$, $\theta_{\mathrm{ref}}\in\R^{1\times H}$,
+$\varrho>0$, $d_0=(a-\theta_{\mathrm{ref}}N)N^{+}$, $\theta_0=\theta_{\mathrm{ref}}+d_0$ and
+$P=I-NN^{+}$. The set of rows $\theta$ with $\theta N=a$ and
+$|\theta-\theta_{\mathrm{ref}}|\le\varrho$ is nonempty if and only if $|d_0|\le\varrho$, and then for
+every $e\in\R^H$ the set of values $\theta e$ is the interval
+\[
+\theta_0e\ \pm\ \sqrt{\varrho^2-|d_0|^2}\;|Pe| .
+\]
+If $Pe\neq0$ and $|d_0|<\varrho$ the end points are attained exactly at
+$\theta_0\pm\sqrt{\varrho^2-|d_0|^2}\,(Pe)\tr/|Pe|$.
+\end{lemma}
+\begin{proof}
+$\theta-\theta_{\mathrm{ref}}=(\theta-\theta_{\mathrm{ref}})NN^{+}+(\theta-\theta_{\mathrm{ref}})P
+=d_0+\psi$ with $\psi=\psi P$ orthogonal to $d_0$. The constraint is $|\psi|^2\le\varrho^2-|d_0|^2$,
+and conversely every row $\theta_0+\psi$ with $\psi=\psi P$ satisfying it is admissible, because
+$PN=0$ and $N^{+}N=I$. Further $\theta e=\theta_0e+\psi Pe$; apply the Cauchy--Schwarz inequality, with
+equality for $\psi$ proportional to $(Pe)\tr$; scaling $\psi$ gives all values in between.
+\end{proof}
+
+For a scalar target $l\tr y''(0)$: every row $\theta$ with $\theta N=l\tr A$ equals $l\tr T$ for
+some $T$ with $TN=A$ (take $T=\Theta+l(\theta-l\tr\Theta)/|l|^2$). So under the restriction
+$|l\tr\Theta-\theta_{\mathrm{ref}}|\le\varrho$ the values of $l\tr y''(0)$ form the interval of
+Lemma~\ref{lem:interval} with $a=l\tr A$ and $e=e_2$, shifted by $l\tr(\QY(w)+Aw_2)$. Three
+qualifications. (i) The bound is on $\Theta$, the response to deviations from the rule $K_0$ with
+that rule in place, not on the private-sector response $Dg$. With a bound on $Dg$ the unknown enters
+through $\tilde G(I-K_0\tilde G)^{-1}$, a linear-fractional function of $\tilde G$; for uncertain
+linear equations of this kind see Calafiore and El Ghaoui (2004). (ii) $\Tc$ also requires $I+K_0T$ invertible. This removes a set of responses with empty interior in
+the admissible set (the zeros of a polynomial that does not vanish at $\Theta$), so, when
+$|d_0|<\varrho$, the set of values is dense in the interval and its closure is the interval; isolated
+values, interior ones included, can be missing. For $q=1$ and $H-k=1$ at most one value is missing;
+for instance with $H=2$, $k=1$, $N=(1,0)\tr$, $K_0=(0,-2)\tr$, $a=0.5$,
+$\theta_{\mathrm{ref}}=0$, $\varrho=1$ and $e=(0.3,1)\tr$ the interval is $0.15\pm0.866$, the
+admissible rows are $(0.5,s)$, and $\det(I+K_0\theta)=1-2s$ vanishes at the only row with value
+$0.65$.
+(iii) The set is empty unless $\varrho\ge|(l\tr A-\theta_{\mathrm{ref}}N)N^{+}|$. The same holds for
+the first-order set in (b), with $r_1$ in place of $e_2$.
+
+\paragraph{Rank-deficient $B$.} Assumption E matters. If $Be=0$ for some direction $e$ but $\QZ(e)$
+is not in $\range(B)$, then $\QY(e)=G\QZ(e)$ reveals $G$ in a direction outside $\range(B)$, and the
+first-order condition $r_1\in\range(N)$ is no longer necessary.
+
+\section{Designs without all cross terms}\label{sec:design}
+
+Let $\Dc\subset\R^k$ be a set of directions that spans $\R^k$, and let the design consist of the
+lines through $0$ in these directions: $E=\{tv:v\in\Dc,\ |t|<\varepsilon_v\}$. Let $\Gc_E$ be
+defined as $\Gc$ with $E$ in place of $V$, and $\Qc(\Dc)=\operatorname{span}\{vv\tr:v\in\Dc\}$, a
+subspace of the symmetric $k\times k$ matrices.
+
+\begin{theorem}[design criterion]\label{thm:design}
+Assume S1 to S5, Assumption E, and $r_1=Nw$.
+\begin{itemize}
+\item[(i)] If $ww\tr\in\Qc(\Dc)$, say $ww\tr=\sum_ic_iv_iv_i\tr$ with $v_i\in\Dc$, then
+$\QY(w)=\sum_ic_i\QY(v_i)$ and $\QZ(w)=\sum_ic_i\QZ(v_i)$ are identified, and
+Theorem~\ref{thm:id}(c) holds with $\Gc_E$ in place of $\Gc$.
+\item[(ii)] If $ww\tr\notin\Qc(\Dc)$, then $\{\tilde y''(0):\gt\in\Gc_E\}=\R^q$: the second-order
+counterfactual is completely unidentified, whatever the first-order information.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(i) $(a,b)\mapsto D^2Y(0)[a,b]$ is symmetric and bilinear, so $\QY(w)$ is a linear function of
+$ww\tr$; the same for $Z$. For $\gt\in\Gc_E$, $\gt(Z(tv))=Y(tv)$ on each line, so
+$D^2(\gt\circ Z)(0)[v,v]=\QY(v)$ for $v\in\Dc$, hence $D^2(\gt\circ Z)(0)[w,w]=\QY(w)$; first
+derivatives agree because $\Dc$ spans. Theorem~\ref{thm:rep} applied to $\gt$ gives
+$\tilde y''(0)=\QY(w)+Aw_2+\Tht e_2$, and the set of $\Tht$ is $\Tc$ as before.
+
+(ii) There is a symmetric $S$ with $v\tr Sv=0$ for all $v\in\Dc$ and $w\tr Sw=\tfrac12$: the trace
+inner product of $S$ with $vv\tr$ is $v\tr Sv$, and $ww\tr$ is not in the span. For $u\in\R^q$ put
+$\gt=g+\chi\,u\,(\sigma\tr S\sigma)$ with $\chi$, $\sigma$ from Lemma~\ref{lem:ext}. On a design
+line $\sigma(Z(tv))=tv$, so the added term is $\chi\,u\,t^2v\tr Sv=0$: $\gt=g$ on $Z(E)$. Since
+$\sigma(z_0)=0$, $D\gt(z_0)=G$, so $\gt\in\Gc_E$, $J_0$ and $y'(0)$ are unchanged, and
+$D^2\gt(z_0)[Bw,Bw]=D^2g(z_0)[Bw,Bw]+2u\,(w\tr Sw)=D^2g(z_0)[Bw,Bw]+u$, using $D\sigma(z_0)B=I$. By
+Lemma~\ref{lem:deriv}, $\tilde y''(0)=y''(0)+J_0^{-1}u$, and $u$ is arbitrary.
+\end{proof}
+
+The algebra of the theorem is the polarisation of a quadratic form, and its use to measure
+second-degree kernels is classical: with dates of anticipated shocks in place of impulse times,
+Corollary~\ref{cor:count} below is the two-impulse scheme of Rugh (1981, Section 7.2). What is added
+is the consequence for rule counterfactuals (which reforms need which cross terms) and the
+non-identification statement (ii).
+
+\begin{corollary}[missing cross terms]\label{cor:cross}
+With single-shock experiments only ($\Dc$ the coordinate axes), $\Qc(\Dc)$ is the set of diagonal
+matrices: $y''(0)$ can be identified only for reforms whose first-order mimicking combination $w$
+uses one shock. If $w$ has two nonzero entries, the set of values of $y''(0)$ consistent with all
+single-shock responses of all sizes is $\R^q$.
+\end{corollary}
+
+\begin{corollary}[how many experiments]\label{cor:count}
+One reform needs one composite direction: a design containing $w$ (observed at two sizes, or at
+$\pm$ one size) identifies $\QY(w)$. To cover every reform whose wedges are spanned one needs
+$\Qc(\Dc)$ equal to all symmetric matrices, hence at least $k(k+1)/2$ directions; the axes together
+with the pairwise sums $e_i+e_j$ suffice.
+\end{corollary}
+
+\section{Error guarantees}\label{sec:err}
+
+\paragraph{Assumption U (uniform bounds).} $\Bb$ is the closed ball of radius $R\le\infty$ around
+$z_0$, contained in $U$. On $\Bb$: $|g|\le\bar Y$, $|Dg|\le G_1$, $|D^2g|\le G_2$, $|D^3g|\le G_3$.
+For $|\lam|\le L_0<L$: $|K^{(j)}(\lam)|\le\kappa_j$ ($j=0,\dots,3$) and
+$|d^{(j)}(\lam)|\le\delta_j$ ($j=1,2,3$). For all $|\lam|\le L_0$ and all matrices $\Gamma$ in the
+closed convex hull $\Cc$ of $\{Dg(z):z\in\Bb\}$, $I-K(\lam)\Gamma$ is invertible with
+$|(I-K(\lam)\Gamma)^{-1}|\le\mu$.
+
+Two sufficient conditions for the last part: (1) $\kappa_0G_1<1$, with $\mu=1/(1-\kappa_0G_1)$;
+(2) $\eta=|M_0^{-1}|\,(\kappa_0G_2R+\sup_\lam|K(\lam)-K_0|\,|G|)<1$, with
+$\mu=|M_0^{-1}|/(1-\eta)$ (Neumann series, since $|\Gamma-G|\le G_2R$ on $\Cc$). One may take
+$\bar Y=|y_0|+G_1R$. Define
+\begin{align*}
+s_1&=\mu(\kappa_1\bar Y+\delta_1),\\
+s_2&=\mu(\kappa_2\bar Y+2\kappa_1G_1s_1+\kappa_0G_2s_1^2+\delta_2),\qquad t_2=G_2s_1^2+G_1s_2,\\
+s_3&=\mu\bigl(\kappa_3\bar Y+3\kappa_2G_1s_1+3\kappa_1t_2+\kappa_0(G_3s_1^3+3G_2s_1s_2)+\delta_3\bigr),\\
+C_3&=G_3s_1^3+3G_2s_1s_2+G_1s_3,\qquad \bar\lam=\min\{L_0,R/s_1\}.
+\end{align*}
+
+\begin{theorem}\label{thm:err}
+Assume S1, S2, S4 and Assumption U.
+\begin{itemize}
+\item[(i)] \emph{Uniqueness.} For each $|\lam|\le L_0$ there is at most one $z\in\Bb$ with
+$z=K(\lam)g(z)+d(\lam)$.
+\item[(ii)] \emph{A priori bounds.} For $|\lam|<\bar\lam$ the equilibrium $z(\lam)$ in $\Bb$ exists,
+is three times continuously differentiable in $\lam$, $|z(\lam)-z_0|\le s_1|\lam|$, and
+\[
+|y(\lam)-y_0-\lam y'(0)|\le\tfrac12t_2\lam^2,\qquad
+|y(\lam)-y_0-\lam y'(0)-\tfrac{\lam^2}{2}y''(0)|\le\tfrac16C_3|\lam|^3 .
+\]
+\item[(iii)] \emph{Exact error formula and a posteriori bound.} Let $|\lam|\le L_0$, let
+$z(\lam)\in\Bb$ be an equilibrium and $v\in V$ with $Z(v)\in\Bb$. With the observable rule violation
+$\delta(v,\lam)=Z(v)-K(\lam)Y(v)-d(\lam)$ and $\bar G$ the average of $Dg$ over the segment from
+$Z(v)$ to $z(\lam)$,
+\[
+y(\lam)-Y(v)=-\bar G\,(I-K(\lam)\bar G)^{-1}\delta(v,\lam),
+\]
+and therefore $|y(\lam)-Y(v)|\le G_1\mu\,|\delta(v,\lam)|$ and
+$|z(\lam)-Z(v)|\le\mu\,|\delta(v,\lam)|$.
+\item[(iv)] \emph{Existence certified by an experiment.} If $|Z(v)-z_0|+\mu|\delta(v,\lam)|<R$, an
+equilibrium $z(\lam)$ exists in $\Bb$, within $\mu|\delta(v,\lam)|$ of $Z(v)$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(iii) and (i). For $z,c\in\Bb$, $F(z,\lam)-F(c,\lam)=(I-K(\lam)\bar G)(z-c)$ with $\bar G$ the
+integral of $Dg$ over the segment, an element of $\Cc$. With $c=Z(v)$, $F(c,\lam)=\delta(v,\lam)$
+and $F(z(\lam),\lam)=0$, so $z-c=-(I-K\bar G)^{-1}\delta$ and $y-Y(v)=g(z)-g(c)=\bar G(z-c)$; the
+bounds follow from $|\bar G|\le G_1$ and the definition of $\mu$. With two equilibria $z$, $c$ the
+identity gives $(I-K\bar G)(z-c)=0$.
+
+(ii) Consider $z'=M(z,\lam)^{-1}(K'(\lam)g(z)+d'(\lam))$, $z(0)=z_0$, with $M=I-K(\lam)Dg(z)$. The
+right side is twice continuously differentiable on the open ball times $(-L_0,L_0)$ and bounded by
+$s_1$. The solution stays in the open ball as long as $|\lam|<R/s_1$, cannot leave its domain before
+$\bar\lam$, and is three times continuously differentiable. Along it
+$\tfrac{d}{d\lam}F(z(\lam),\lam)=Mz'-K'g-d'=0$, so $F=0$: it is the equilibrium, unique by (i).
+Differentiating $z=Kg(z)+d$ as in Lemma~\ref{lem:deriv} gives $Mz''=K''y+2K'y'+KD^2g[z',z']+d''$
+and $Mz'''=K'''y+3K''y'+3K'y''+K(D^3g[z',z',z']+3D^2g[z',z''])+d'''$, whence $|z'|\le s_1$,
+$|y'|\le G_1s_1$, $|z''|\le s_2$, $|y''|\le t_2$, $|z'''|\le s_3$, $|y'''|\le C_3$ on
+$|\lam|<\bar\lam$. Taylor's formula with integral remainder gives the two bounds.
+
+(iv) Solve $x'(s)=-M(x(s),\lam)^{-1}\delta$, $x(0)=Z(v)$, for $s\in[0,1]$. The speed is at most
+$\mu|\delta|$, so the solution stays in the open ball; $\tfrac{d}{ds}F(x(s),\lam)=-\delta$, so
+$F(x(s),\lam)=(1-s)\delta$ and $x(1)$ is an equilibrium.
+\end{proof}
+
+\paragraph{Remarks.} (1) If $g$ is affine, (iii) reads $y(\lam)-Y(v)=-\Theta_\lam\delta(v,\lam)$
+with $\Theta_\lam=G(I-K(\lam)G)^{-1}$: the error of any shock combination is the response, under the
+new rule, to its rule violation. (2) (iii) is a quantitative form of Proposition A.1 of McKay and
+Wolf: zero violation gives the exact counterfactual, a small violation a small error, at rate
+$G_1\mu$. It applies to their best approximation with a limited number of shocks. (3) The constants
+are assumptions about $g$ away from the experimental paths; they are not identified by the
+experiments. The cubic bound is conservative (Section~\ref{sec:programs}).
+
+\begin{corollary}[guarantee for the identified second-order counterfactual]\label{cor:guar}
+Under the assumptions of Theorems~\ref{thm:rep} and~\ref{thm:err}, if $r_1=Nw$ and
+$r_2(w)-\Qr(w)=Nw_2$, then for $|\lam|<\bar\lam$
+\[
+\bigl|y(\lam)-\bigl[y_0+\lam Aw+\tfrac{\lam^2}{2}(\QY(w)+Aw_2)\bigr]\bigr|\le\tfrac16C_3|\lam|^3,
+\]
+and the first-order counterfactual $y_0+\lam Aw$ has error at least
+$\tfrac{\lam^2}{2}|\QY(w)+Aw_2|-\tfrac16C_3|\lam|^3$: the data reveal the leading error of the
+first-order counterfactual.
+\end{corollary}
+
+\section{The direct expansion: a second-order McKay--Wolf counterfactual}\label{sec:direct}
+
+For a given target rule $z=K^{*}y+d^{*}$ the natural path is not a small change of coefficients but
+the path that removes the rule violation of the baseline outcome: with $b_0=z_0-K^{*}y_0-d^{*}$,
+\[
+z=K^{*}y+d^{*}+(1-s)\,b_0,\qquad s\in[0,1].
+\]
+This is S4 with $K(s)=K^{*}$ constant and $d(s)=d^{*}+(1-s)b_0$, so $K'=K''=0$, $d'=-b_0$, $d''=0$,
+$N^{*}=B-K^{*}A$, and S5 is local determinacy under the target rule.
+
+\begin{corollary}\label{cor:direct}
+Assume S1 to S3, $I-Dg(z_0)K^{*}$ invertible, and $N^{*}w=-b_0$.
+\begin{itemize}
+\item[(a)] The first-order approximation at $s=1$ is $y_0+Aw$, the McKay--Wolf counterfactual; it is
+exact if $g$ is affine.
+\item[(b)] If moreover $N^{*}w_2=-(\QZ(w)-K^{*}\QY(w))$, the second-order approximation is
+$\hat y_2=y_0+A(w+\tfrac12w_2)+\tfrac12\QY(w)$.
+\item[(c)] Under Assumption U for $K=K^{*}$ (so $\kappa_0=|K^{*}|$ and all other $\kappa_j=0$) and
+$\mu|b_0|<R$, with $y^{*}$ the outcome under the target rule,
+\[
+|y^{*}-(y_0+Aw)|\le\tfrac12G_2(1+\kappa_0G_1\mu)\,\mu^2|b_0|^2,\qquad
+|y^{*}-\hat y_2|\le\tfrac16(1+\kappa_0G_1\mu)(G_3+3\kappa_0\mu G_2^2)\,\mu^3|b_0|^3 .
+\]
+\end{itemize}
+\end{corollary}
+\begin{proof}
+(a), (b): Theorem~\ref{thm:rep} with $r_1=-b_0$, $r_2=0$, $\Qr=\QZ-K^{*}\QY$, evaluated at $s=1$;
+for affine $g$ the equilibrium is affine in $s$. (c): Theorem~\ref{thm:err}(ii) with
+$\delta_1=|b_0|$, $\delta_2=\delta_3=0$ gives $s_1=\mu|b_0|$, $s_2=\mu\kappa_0G_2s_1^2$,
+$t_2=G_2s_1^2(1+\kappa_0G_1\mu)$ and $C_3=(1+\kappa_0G_1\mu)(G_3s_1^3+3G_2s_1s_2)$; $\bar\lam>1$
+because $R/s_1>1$ and $L_0$ can be taken above $1$, the path being defined for all $s$.
+\end{proof}
+
+$\hat y_2$ is the second-order solution of the exact nonlinear system $Z(v)=K^{*}Y(v)+d^{*}$ of
+Proposition A.1, and it needs one composite experiment in direction $w$ beyond the linear responses.
+Expansions in the size of a coefficient change, $K(\lam)=K_0+\lam K_1$, are a different
+approximation: even for affine $g$ the counterfactual is a rational function of $\lam$, and its
+Taylor polynomials can be poor although the first-order direct approximation is exact (Example 3).
+
+\section{Remarks on scope}\label{sec:scope}
+
+\begin{itemize}
+\item \emph{Prevailing rule unknown.} Nothing above uses the prevailing rule: only $(Z,Y)$ and the
+reform path enter. With shocks to a prevailing rule $(K_b,d_b)$ and $K_0=K_b$, $\rho(v)$ is the shock
+map itself.
+\item \emph{Shocks to a prevailing rule and the equivalence class.} In that case $Z$ depends on $g$.
+The statements hold for experiments in a small enough neighbourhood of zero: a map $\gt$ that agrees
+with $g$ on the observed instrument paths reproduces the same equilibria there by local uniqueness,
+provided $I-K_bD\gt(z_0)$ is invertible. This is the condition in $\Gc$ when $K_0$ is the prevailing
+rule; when it is not, it is an additional condition, violated only on a lower-dimensional set. The
+second-order jets needed in Theorem~\ref{thm:design}(i) are determined by the design through the
+same span argument.
+\item \emph{Nonlinear shock maps.} If announced shocks move the rule nonlinearly, $\Qr(w)$ is the
+second derivative of the shock map and enters $e_2$; nothing else changes.
+\item \emph{Equilibrium selection.} $y(\lam)$ is the branch through the baseline. Other equilibria
+under the new rule are not excluded by S5; Assumption U excludes them inside the ball. At a fold
+($J$ singular) the branch ends.
+\item \emph{Kinks.} A kink in the rule, for example a lower bound on the rate, with a smooth private
+sector can be handled as in McKay and Wolf's Appendix A.9 by treating the constrained rule as the
+target and applying Theorem~\ref{thm:err}(iii), which needs no smoothness of the rule. A kink in $g$
+itself is outside the results.
+\item \emph{Risk.} Experiments are deterministic expected-path experiments. No claim is made about
+the effects of policy on risk.
+\end{itemize}
+
+\section{Examples}\label{sec:ex}
+
+\paragraph{Example 1 (first-order and single-shock data do not fix the sign).} $H=2$, $q=1$,
+$g_c(z)=z_1-z_2+z_1^2+z_2^2+c\,z_1z_2$, baseline $z_0=0$, prevailing rule $z=v$ (two shocks, $B=I$:
+everything is spanned at first order). Single-shock responses: $Y(te_1)=t+t^2$, $Y(te_2)=-t+t^2$,
+the same for every $c$. Reform $z=\lam(1,1)$: $w=(1,1)$, first-order counterfactual $Aw=0$, exact
+counterfactual $(2+c)\lam^2$. For $c=0$ it is $2\lam^2$, for $c=-3$ it is $-\lam^2$. The composite
+experiment $Y(t,t)=(2+c)t^2$ identifies it.
+
+\paragraph{Example 2 (first order identified, second order not).} $H=2$, $q=1$, $g(0)=0$, one
+contemporaneous shock, $Z(v)=(v,0)$; reform $z_1=\lam$, $z_2=\lam\kappa y$. Then $r_1=(1,0)$ is
+spanned and $y'(0)=A=\partial g/\partial z_1$, but $r_2=(0,2\kappa A)$ is not, and
+$y''(0)=\QY(1)+2\kappa A\,\partial g/\partial z_2$: the response to the anticipated shock is needed.
+
+\paragraph{Example 3 (a nonlinear New Keynesian economy; computed).} Rotemberg price adjustment
+costs, log utility, 12 quarters, terminal steady state, a cost-push shock of 10 percent decaying at
+rate 0.6, prevailing rule $i=i^{*}+1.5\pi$; outcomes are the paths of inflation and of the output
+gap; the researcher has the 12 contemporaneous and anticipated shocks. All responses are produced by
+the model; errors are maximum errors of the paths in decimal units.
+
+\emph{Reform A: inflation coefficient $1.5+\lam$.} Table~\ref{tab:A} compares, against the exact
+counterfactual, the McKay--Wolf counterfactual (direct, first order), the size of the identified
+second-order term (the data-based prediction of that error, Corollary~\ref{cor:guar}), the direct
+second-order approximation of Corollary~\ref{cor:direct}, the same without the cross terms between
+shocks, and the first- and second-order expansions in $\lam$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+coeff. & McKay--Wolf & predicted & direct 2nd & no cross terms & in $\lam$: 1st / 2nd\\
+\midrule
+1.0 & $5.5\cdot10^{-4}$ & $5.3\cdot10^{-4}$ & $1.8\cdot10^{-5}$ & $4.2\cdot10^{-4}$ & $3.9\cdot10^{-3}$ / $1.2\cdot10^{-3}$\\
+2.0 & $1.5\cdot10^{-4}$ & $1.5\cdot10^{-4}$ & $2.4\cdot10^{-6}$ & $1.2\cdot10^{-4}$ & $2.1\cdot10^{-3}$ / $6.4\cdot10^{-4}$\\
+2.5 & $3.9\cdot10^{-4}$ & $4.0\cdot10^{-4}$ & $9.3\cdot10^{-6}$ & $3.0\cdot10^{-4}$ & $6.8\cdot10^{-3}$ / $4.2\cdot10^{-3}$\\
+3.5 & $7.7\cdot10^{-4}$ & $8.0\cdot10^{-4}$ & $2.5\cdot10^{-5}$ & $6.2\cdot10^{-4}$ & $2.0\cdot10^{-2}$ / $2.4\cdot10^{-2}$\\
+5.5 & $1.2\cdot10^{-3}$ & $1.2\cdot10^{-3}$ & $4.6\cdot10^{-5}$ & $9.8\cdot10^{-4}$ & $5.1\cdot10^{-2}$ / $1.2\cdot10^{-1}$\\
+\bottomrule
+\end{tabular}
+\caption{Reform A. Maximum error of the inflation and output-gap paths against the exact
+counterfactual.}\label{tab:A}
+\end{table}
+
+For the five coefficients of the table the second-order term cuts the error of the McKay--Wolf
+counterfactual by a factor between 26 and 64 (two further coefficients computed, 1.25 and 1.75, give
+77 and 110); without the cross terms almost nothing is gained; the identified second-order term
+predicts the first-order error within a few percent. The expansions in $\lam$ are much worse and get
+worse with the order for large $\lam$: at coefficient 3.5 impact inflation is 2.12 percent exactly,
+2.09 for McKay--Wolf, 2.12 for the direct second order, and $-0.53$ and $5.07$ for the first- and
+second-order expansions in $\lam$. The series in $\lam$ of the linearised economy has radius of
+convergence 7.1, but the operator $K_1\Theta$ has spectral radius 0.14 and norm 1.98.
+
+\emph{Reform B: the rule intercept is lowered by $\lam$ at all 12 dates.} For cuts of 1, 2 and 3
+annualised points the errors are $9.7\cdot10^{-4}$, $4.2\cdot10^{-3}$, $1.0\cdot10^{-2}$ at first
+order; $6.7\cdot10^{-5}$, $5.9\cdot10^{-4}$, $2.2\cdot10^{-3}$ at second order; and
+$8.9\cdot10^{-4}$, $3.9\cdot10^{-3}$, $9.6\cdot10^{-3}$ at second order without cross terms. For the
+three-point cut the cumulative output gap rises by 20.1 percentage-point quarters relative to the
+baseline (from $-5.42$ to $14.66$); the first-order counterfactual gives 72 percent of that change,
+the second-order one 95 percent, single-shock second-order terms alone 75 percent. The composite
+experiment reproduces the exact counterfactual to rounding error, as Proposition A.1 says.
+
+\emph{Three shocks only (horizons 0, 1, 2), Reform A with $\lam=1$.} The best combination leaves a
+rule violation of norm $2.9\cdot10^{-3}$; the actual error is $3.4\cdot10^{-3}$, a ratio of 1.14,
+against $|\Theta_\lam|=1.84$ at the counterfactual point (Theorem~\ref{thm:err}(iii)).
+
+These numbers are one calibration of one model; they illustrate the theorems and prove nothing.
+
+\section{Programs}\label{sec:programs}
+
+The programs are in the folder \texttt{scripts} of the package, with the command, the expected last
+line and a saved output for each. In exact rational arithmetic on random polynomial instances:
+Lemma~\ref{lem:deriv} (40 instances); Lemma~\ref{lem:theta}, Theorem~\ref{thm:rep},
+Proposition~\ref{prop:mimic} and the constructions of Theorem~\ref{thm:id}, for experiments given as
+instrument paths and as shocks to a prevailing rule (16 instances); Theorem~\ref{thm:design} on
+random designs, Examples 1 and 2 and Corollary~\ref{cor:direct}(a), (b). In floating point:
+Lemma~\ref{lem:interval} (300 instances); Theorem~\ref{thm:err}(ii), (iii) on 60 random instances
+with certified constants, where the actual error was at most $2.3\cdot10^{-5}$ of the cubic bound
+and at most $0.22$ of the a posteriori bound; Example 3. An independent reading of
+the proofs used a separate program for Theorem~\ref{thm:err}(i), (iv) and Corollary~\ref{cor:direct}(c);
+that program is not part of the package. The checks verify formulas on instances; the proofs are in
+the text.
+
+\section{What is not established}\label{sec:not}
+
+\begin{itemize}
+\item \emph{Novelty.} The search was by keywords and by reading the works named below; Google Scholar
+and SSRN were not searched. Read in full or in the relevant sections: McKay and Wolf (2023), Sections
+2.1 to 2.3 and 3.2 and Supplement A.8 and A.9; Rugh (1981), Section 7.2; Hebden and Winkler (2026) in
+its working-paper version of 2024 (abstract, introduction, rules with constraints, conclusion);
+Dufour and Wang (2026: abstract, introduction, Sections 3.1 and 4.3), whose ``higher-order impulse
+responses'' are coefficients on lags in a linear vector autoregression and are unrelated to the
+present results. Read in abstract and by keyword search only: Bianchi and Kaplan (2026, with the
+passages on orders of approximation), Lan and Meyer-Gohde (2013), Holden (2016), Ajevskis (2015),
+Caravello and Martinez-Bruera (2024), Kolesar and Plagborg-Moller (2025, also through a summary of
+its Sections 1 to 6), Caravello, McKay and Wolf (2026), Manuel and Wolf (2026). Not read: Calafiore
+and El Ghaoui (2004), the published version of Hebden and Winkler, second-order extensions of
+sequence-space methods other than Bianchi and Kaplan. A doctoral thesis by one of the authors of
+Dufour and Wang was not obtained.
+\item \emph{An empirical method.} The objects $A$, $B$, $\QY$ are derivatives at zero of responses to
+announced shock paths, including simultaneous ones, at the same state of the economy. No existing
+data set provides second-order responses to composite anticipated shocks, and linear projections do
+not estimate derivatives at zero. The results can be used today only with model-based responses.
+\item \emph{Large interventions.} Second order is not a cure: Theorem~\ref{thm:err} bounds the error,
+it does not remove it, and its constants are assumptions on $g$ away from the observed paths.
+\item \emph{Second order without first order.} Theorems~\ref{thm:rep}, \ref{thm:id}(c)
+and~\ref{thm:design} assume $r_1=Nw$. The case $r_1\notin\range(N)$ is not treated.
+\item \emph{Rank-deficient $B$} is discussed after Theorem~\ref{thm:id} and not solved.
+\item \emph{Higher orders.} Proposition~\ref{prop:mimic} gives sufficiency at any order; necessity
+beyond order two is not established.
+\item \emph{Scope.} Smooth $g$; finite horizon; perfect foresight; one credible announcement; no
+aggregate risk, no learning about the reform, no information effects of policy.
+\item \emph{Inference.} Everything is population identification.
+\item \emph{Data.} No real data are used. The New Keynesian example is one calibration, written for
+this paper and not checked against a published implementation.
+\end{itemize}
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
+his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
+results to pursue, set the standards of verification, and required independent re-derivations, exact
+computations and adversarial readings before a claim was kept. Under that direction the AI system was
+used to derive and check proofs, to write the programs, to run the computations and to draft the
+text. The proofs and the survey of the
+literature were each read again independently; these readings relied on the same AI system and may
+therefore share blind spots. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs: MIT License.
+
+\begin{thebibliography}{99}
+
+\bibitem{P1} T.~Atashbar, Policy-rule counterfactuals after the Lucas critique, Paper 1: When the
+policy instrument is also a signal, version 1.0, 30 November 2026, Zenodo,
+\url{https://doi.org/10.5281/zenodo.24672023}.
+
+\bibitem{Aj} V.~Ajevskis, Semi-global solutions to DSGE models: perturbation around a deterministic
+path, arXiv:1506.02522 (2015).
+
+\bibitem{BK} J.~Bianchi and G.~Kaplan, How small is small? Nonlinearities in heterogeneous-agent
+models, NBER Working Paper 35311 (2026).
+
+\bibitem{CEG} G.~Calafiore and L.~El Ghaoui, Ellipsoidal bounds for uncertain linear equations and
+dynamical systems, \emph{Automatica} 40 (2004), 773--787.
+
+\bibitem{CMB} T.~E.~Caravello and P.~Martinez-Bruera, Disentangling sign and size non-linearities,
+working paper, June 2024.
+
+\bibitem{CMW} T.~E.~Caravello, A.~McKay and C.~K.~Wolf, Evaluating monetary policy counterfactuals:
+when do we need structural models? NBER Working Paper 32988, revised 2026.
+
+\bibitem{DW} J.-M.~Dufour and E.~Wang, Transmission channels, dynamic mediation, and higher-order
+impulse responses, arXiv:2509.05284v2 (2026).
+
+\bibitem{HW} J.~Hebden and F.~Winkler, Computation of policy counterfactuals in sequence space,
+\emph{Journal of Economic Dynamics and Control} 182 (2026), 105228; Finance and Economics Discussion
+Series 2021-042, revised August 2024.
+
+\bibitem{Ho} T.~D.~Holden, Computation of solutions to dynamic models with occasionally binding
+constraints, EconStor preprint 144569 (2016).
+
+\bibitem{KPM} M.~Kolesar and M.~Plagborg-Moller, Dynamic causal effects in a nonlinear world: the
+good, the bad, and the ugly, \emph{Journal of Business and Economic Statistics} 43(4) (2025),
+737--754.
+
+\bibitem{LMG} H.~Lan and A.~Meyer-Gohde, Solving DSGE models with a nonlinear moving average,
+\emph{Journal of Economic Dynamics and Control} 37(12) (2013), 2643--2667.
+
+\bibitem{L76} R.~E.~Lucas, Econometric policy evaluation: a critique, \emph{Carnegie-Rochester
+Conference Series on Public Policy} 1 (1976), 19--46.
+
+\bibitem{MaW} E.~Manuel and C.~K.~Wolf, Identifying policy causal effects from rule changes, draft of
+6 August 2026 (NBER Working Paper 35615).
+
+\bibitem{MW} A.~McKay and C.~K.~Wolf, What can time-series regressions tell us about policy
+counterfactuals? \emph{Econometrica} 91(5) (2023), 1695--1725, with Supplemental Material.
+
+\bibitem{Ru} W.~J.~Rugh, \emph{Nonlinear System Theory: The Volterra/Wiener Approach}, Johns Hopkins
+University Press, 1981 (web version 2002).
+
+\end{thebibliography}
+\end{document}

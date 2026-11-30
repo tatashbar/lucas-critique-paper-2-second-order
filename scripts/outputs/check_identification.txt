@@ -1,0 +1,18 @@
+path instance 1 spanned ok
+path instance 2 unspanned ok
+path instance 3 spanned ok
+path instance 4 unspanned ok
+path instance 5 spanned ok
+path instance 6 unspanned ok
+path instance 7 spanned ok
+path instance 8 spanned ok
+path instance 9 unspanned ok
+path instance 10 spanned ok
+rule instance 1 spanned ok
+rule instance 2 unspanned ok
+rule instance 3 spanned ok
+rule instance 4 unspanned ok
+rule instance 5 spanned ok
+rule instance 6 unspanned ok
+seed 20261201
+ALL OK (path: 10, rule: 6)

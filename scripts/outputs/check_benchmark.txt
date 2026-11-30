@@ -1,0 +1,2 @@
+seed 20261130 | first, second and third derivative formulas hold exactly
+ALL OK (40 instances)

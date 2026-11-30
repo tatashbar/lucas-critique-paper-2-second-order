@@ -1,0 +1,54 @@
+Baseline: cost-push shock 10 percent (decay 0.6), rule i = i* + 1.5 pi, horizon T = 12 quarters
+  inflation, annualised percent : [4.46 2.64 1.57 0.94 0.57 0.34 0.21 0.12 0.07 0.04 0.02 0.01]
+  output gap, percent           : [-2.06 -1.32 -0.82 -0.5  -0.3  -0.18 -0.11 -0.06 -0.04 -0.02 -0.01 -0.  ]
+  policy rate, annualised pct   : [10.74  8.    6.4   5.45  4.89  4.55  4.35  4.23  4.15  4.11  4.08  4.05]
+
+Check N = B - K0 A = identity (shocks enter the rule one for one): max deviation 9.145e-12
+
+=== Reform A: the inflation coefficient becomes 1.5 + lam (all dates) ===
+accuracy of the second-order composite response Q_Y(w): relative change when the step is halved 9.859e-09
+second derivative of the rule residual, Q_rho(w) (should be 0 up to rounding): 2.719e-12
+radius of convergence of the expansion in lam for the LINEARISED economy, 1 / rho(K1 Theta): 7.142
+  (for affine g the counterfactual is a rational function of lam; its Taylor series in lam diverges beyond this radius)
+  spectral norm |K1 Theta| = 1.979: the n-th Taylor term is bounded by (lam |K1 Theta|)^n, which decays only for lam below 0.505
+
+ Max error of the inflation and output paths (decimal units) against the exact counterfactual.
+ "Taylor" = expansion in the size lam of the coefficient change; "direct" = expansion along the path that
+ removes the rule violation of the baseline outcome (its first-order term is the McKay-Wolf counterfactual).
+ "predicted" = half the size of the identified second-order term: the data-based estimate of the error of direct 1st.
+  lam  phi_pi | Taylor 1st   Taylor 2nd  | direct 1st (MW)  predicted   direct 2nd   direct 2nd, no cross terms | exact change
+ -0.50   1.00 | 3.894e-03    1.157e-03   | 5.459e-04        5.283e-04   1.761e-05    4.160e-04                 | 1.281e-02
+ -0.25   1.25 | 8.051e-04    1.208e-04   | 9.260e-05        9.139e-05   1.204e-06    7.085e-05                 | 5.264e-03
+  0.25   1.75 | 5.940e-04    9.030e-05   | 4.921e-05        4.965e-05   4.474e-07    3.803e-05                 | 3.865e-03
+  0.50   2.00 | 2.097e-03    6.400e-04   | 1.514e-04        1.537e-04   2.368e-06    1.176e-04                 | 6.820e-03
+  1.00   2.50 | 6.787e-03    4.161e-03   | 3.863e-04        3.956e-04   9.339e-06    3.030e-04                 | 1.105e-02
+  2.00   3.50 | 1.964e-02    2.416e-02   | 7.718e-04        7.969e-04   2.511e-05    6.158e-04                 | 1.603e-02
+  4.00   5.50 | 5.061e-02    1.246e-01   | 1.193e-03        1.239e-03   4.590e-05    9.767e-04                 | 2.073e-02
+
+ convergence orders (error ratio when lam is halved; 4 = second-order error, 8 = third-order error):
+  lam 0.40: Taylor 1st 3.34, Taylor 2nd 6.71, direct 1st 2.73, direct 2nd 4.39, direct 2nd without cross terms 2.75
+  lam 0.20: Taylor 1st 3.61, Taylor 2nd 7.24, direct 1st 3.22, direct 2nd 5.68, direct 2nd without cross terms 3.23
+  lam 0.10: Taylor 1st 3.78, Taylor 2nd 7.58, direct 1st 3.56, direct 2nd 6.66, direct 2nd without cross terms 3.57
+  impact inflation, annualised pct at phi_pi = 3.5: baseline 4.464, exact 2.117, direct 1st (MW) 2.091, direct 2nd 2.117, no cross terms 2.101, Taylor 1st -0.534, Taylor 2nd 5.072
+  cumulative output gap, pct-quarters at phi_pi = 3.5: baseline -5.421, exact -9.194, direct 1st (MW) -9.310, direct 2nd -9.191, no cross terms -9.287, Taylor 1st -13.604, Taylor 2nd -4.112
+  impact inflation, annualised pct at phi_pi = 5.5: baseline 4.464, exact 1.391, direct 1st (MW) 1.358, direct 2nd 1.391, no cross terms 1.371, Taylor 1st -5.531, Taylor 2nd 16.893
+  cumulative output gap, pct-quarters at phi_pi = 5.5: baseline -5.421, exact -10.331, direct 1st (MW) -10.511, direct 2nd -10.325, no cross terms -10.479, Taylor 1st -21.787, Taylor 2nd 16.181
+
+=== Reform B: the rule intercept is lowered by lam at all 12 dates (a credible low-rate promise) ===
+ (the feedback coefficient does not change, so "Taylor" and "direct" coincide)
+ cut (annualised pct) | max error: first order (MW)   second order   second order, no cross terms | exact change (max)
+    0.5               |            2.327e-04           7.981e-06      2.134e-04                   | 3.389e-03   (composite experiment: 1.560e-14)
+    1.0               |            9.655e-04           6.675e-05      8.883e-04                   | 6.871e-03   (composite experiment: 2.829e-14)
+    2.0               |            4.185e-03           5.900e-04      3.876e-03                   | 1.415e-02   (composite experiment: 6.150e-15)
+    3.0               |            1.031e-02           2.224e-03      9.618e-03                   | 2.415e-02   (composite experiment: 6.903e-14)
+  cumulative output gap (pct-quarters), 2-point cut: baseline -5.421, exact 6.583, first order 4.279, second order 6.335, no cross terms 4.531
+  impact inflation (annualised pct), 2-point cut: baseline 4.464, exact 10.124, first order 9.816, second order 10.089, no cross terms 9.859
+  cumulative output gap (pct-quarters), 3-point cut: baseline -5.421, exact 14.664, first order 9.129, second order 13.754, no cross terms 9.695
+  impact inflation (annualised pct), 3-point cut: baseline 4.464, exact 13.233, first order 12.492, second order 13.106, no cross terms 12.589
+
+=== Three shocks only (horizons 0, 1, 2).  Reform A with lam = 1 ===
+ best shock combination v = [0.008 0.005 0.003]  rule violation |delta| = 2.945e-03
+ actual error |y(lam) - Y(v)| = 3.357e-03   ratio error / violation = 1.140
+ norm of Theta under the new rule at the counterfactual point (first-order size of error / violation): 1.837
+ identity check, error + Theta delta (should be second-order small): 2.781e-05
+ share of the first-order wedge K'y0 outside the span of the three shocks: 0.212
