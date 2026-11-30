@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 30 November 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24672186 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24672187 .
+
 ## What this is
 
 A short paper (`paper/paper2_second_order.pdf`, 14 pages, with its LaTeX source) and the programs that check its
