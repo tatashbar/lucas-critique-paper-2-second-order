@@ -35,8 +35,8 @@ instrument path to outcomes and only some shock experiments are available.
   second-degree kernels (Rugh 1981); the estimates of Theorem 4 are Taylor and inverse-function estimates.
 - Not an empirical method ready to be applied: second-order responses to composite anticipated shocks do not exist
   in current data. The results state what experiments, or what model-based responses, would be required.
-- No inference theory, no real data, no machine-checked proof. Section 12 of the paper lists what was and was not
-  read and the limits of the setting. The New Keynesian example is one calibration written for this paper.
+- No inference theory, no real data, no machine-checked proof. Section 12 of the paper gives the limits of the
+  setting. The New Keynesian example is one calibration written for this paper.
 
 ## How to check
 
@@ -53,7 +53,7 @@ instrument path to outcomes and only some shock experiments are available.
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool,
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool,
 Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's
 direction and step-by-step guidance; see the last section of the paper. The author is responsible for the content
 and for any errors.

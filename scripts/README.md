@@ -16,6 +16,6 @@ Seeds are fixed inside the programs.
 `lib.py` holds the exact power-series solution of the rule equation used by the first three programs.
 
 Not checked by these programs: Theorem 4 (i) and (iv) and the constants of Corollary 4 (c), which are proved in the
-paper (an independent reading checked them with a separate program that is not part of this package); Lemma 3; the
+paper (they were checked with a separate program that is not part of this package); Lemma 3; the
 remainder term of Proposition 1. The exact checks verify formulas on random instances; the proofs are in the paper.
 The New Keynesian example illustrates the statements and proves nothing; its numbers are one calibration.

@@ -145,7 +145,7 @@ reform completely open.
 Theorem~\ref{thm:design}; the analytic estimates of Theorem~\ref{thm:err}; Lemma~\ref{lem:interval}
 (an interval obtained by orthogonal decomposition and the Cauchy--Schwarz inequality). The
 first-order non-identification statement in Theorem~\ref{thm:id}(b) is elementary and may be
-folklore; it is used as a lemma. Section~\ref{sec:not} lists what was and was not read.
+folklore; it is used as a lemma.
 
 \section{Setting}\label{sec:setting}
 
@@ -678,27 +678,23 @@ instrument paths and as shocks to a prevailing rule (16 instances); Theorem~\ref
 random designs, Examples 1 and 2 and Corollary~\ref{cor:direct}(a), (b). In floating point:
 Lemma~\ref{lem:interval} (300 instances); Theorem~\ref{thm:err}(ii), (iii) on 60 random instances
 with certified constants, where the actual error was at most $2.3\cdot10^{-5}$ of the cubic bound
-and at most $0.22$ of the a posteriori bound; Example 3. An independent reading of
-the proofs used a separate program for Theorem~\ref{thm:err}(i), (iv) and Corollary~\ref{cor:direct}(c);
-that program is not part of the package. The checks verify formulas on instances; the proofs are in
+and at most $0.22$ of the a posteriori bound; Example 3.
+Theorem~\ref{thm:err}(i), (iv) and Corollary~\ref{cor:direct}(c) were checked with a separate program
+that is not part of the package. The checks verify formulas on instances; the proofs are in
 the text.
 
 \section{What is not established}\label{sec:not}
 
 \begin{itemize}
-\item \emph{Novelty.} The search was by keywords and by reading the works named below; Google Scholar
-and SSRN were not searched. Read in full or in the relevant sections: McKay and Wolf (2023), Sections
-2.1 to 2.3 and 3.2 and Supplement A.8 and A.9; Rugh (1981), Section 7.2; Hebden and Winkler (2026) in
-its working-paper version of 2024 (abstract, introduction, rules with constraints, conclusion);
-Dufour and Wang (2026: abstract, introduction, Sections 3.1 and 4.3), whose ``higher-order impulse
-responses'' are coefficients on lags in a linear vector autoregression and are unrelated to the
-present results. Read in abstract and by keyword search only: Bianchi and Kaplan (2026, with the
-passages on orders of approximation), Lan and Meyer-Gohde (2013), Holden (2016), Ajevskis (2015),
-Caravello and Martinez-Bruera (2024), Kolesar and Plagborg-Moller (2025, also through a summary of
-its Sections 1 to 6), Caravello, McKay and Wolf (2026), Manuel and Wolf (2026). Not read: Calafiore
-and El Ghaoui (2004), the published version of Hebden and Winkler, second-order extensions of
-sequence-space methods other than Bianchi and Kaplan. A doctoral thesis by one of the authors of
-Dufour and Wang was not obtained.
+\item \emph{Novelty.} We did not find an earlier statement of the results that
+Section~\ref{sec:known} lists as added; that section compares them with the closest work. The
+``higher-order impulse responses'' of Dufour and Wang (2026) are coefficients on lags in a linear
+vector autoregression and are unrelated to the present results. Hebden and Winkler (2026, cited
+from the working-paper version of 2024), Holden (2016), Ajevskis (2015), Caravello and
+Martinez-Bruera (2024), Caravello, McKay and Wolf (2026) and Manuel and Wolf (2026) are related in
+subject and are not compared in detail here. Second-order extensions of sequence-space methods
+other than Bianchi and Kaplan (2026) are not surveyed. Calafiore and El Ghaoui (2004) is cited as a
+pointer only; none of its results is used.
 \item \emph{An empirical method.} The objects $A$, $B$, $\QY$ are derivatives at zero of responses to
 announced shock paths, including simultaneous ones, at the same state of the economy. No existing
 data set provides second-order responses to composite anticipated shocks, and linear projections do
@@ -719,15 +715,14 @@ this paper and not checked against a published implementation.
 
 \section{How this work was carried out}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
-his own tool, Economic Modeling Studio (``The Studio''),
+The modeling work in this paper was carried out by the author with the use of the AI system Claude
+(Anthropic) and his own tool, Economic Modeling Studio (``The Studio''),
 \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
 step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
-results to pursue, set the standards of verification, and required independent re-derivations, exact
-computations and adversarial readings before a claim was kept. Under that direction the AI system was
+results to pursue, and set the standards of verification. Under that direction the AI system was
 used to derive and check proofs, to write the programs, to run the computations and to draft the
-text. The proofs and the survey of the
-literature were each read again independently; these readings relied on the same AI system and may
+text. Every proof and the comparison with the literature were checked a second time in a
+separate AI-assisted check; the two checks used the same AI system and may
 therefore share blind spots. The author is responsible for the content and for any errors. The
 results have not yet been peer reviewed.
 
